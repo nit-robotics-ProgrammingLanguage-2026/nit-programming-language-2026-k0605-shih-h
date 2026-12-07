@@ -3,28 +3,27 @@
 int main(void)
 {
     int n;
-    long total = 0;
-    int i = 1;
-    scanf("%d", &n);
+    long long total = 0;
+
+    if (scanf("%d", &n) != 1)
+    {
+        return 1;
+    }
+
     if (n < 0)
     {
         printf("NG");
         return 0;
     }
-    while (1)
+
+    for (int i = 1; i <= n; i++)
     {
-        if (i > n)
+        if (i % 2 == 0)
         {
-            break;
+            total += i;
         }
-        if (i % 2 != 0)
-        {
-            i++;
-            continue;
-        }
-        total += i;
-        i++;
     }
-    printf("%ld", total);
+
+    printf("%lld", total);
     return 0;
 }
